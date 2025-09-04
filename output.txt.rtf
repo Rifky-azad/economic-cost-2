@@ -1,0 +1,242 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww28600\viewh17520\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 \
+(cvnet) romiyal@MacBookAir Account % python account.py\
+All data files loaded successfully using specified local Excel paths.\
+\
+--- Initial Data Info ---\
+SXXP Constituents:\
+<class 'pandas.core.frame.DataFrame'>\
+RangeIndex: 600 entries, 0 to 599\
+Data columns (total 7 columns):\
+ #   Column                     Non-Null Count  Dtype \
+---  ------                     --------------  ----- \
+ 0   RIC                        600 non-null    object\
+ 1   Company Common Name        600 non-null    object\
+ 2   Ticker Symbol              600 non-null    object\
+ 3   ISIN                       599 non-null    object\
+ 4   TRBC Business Sector Name  600 non-null    object\
+ 5   TRBC Industry Group Code   600 non-null    int64 \
+ 6   Country of Headquarters    600 non-null    object\
+dtypes: int64(1), object(6)\
+memory usage: 32.9+ KB\
+None\
+\
+SXXP ESG:\
+<class 'pandas.core.frame.DataFrame'>\
+RangeIndex: 679580 entries, 0 to 679579\
+Data columns (total 4 columns):\
+ #   Column  Non-Null Count   Dtype \
+---  ------  --------------   ----- \
+ 0   RIC     679580 non-null  object\
+ 1   Code    679580 non-null  object\
+ 2   Year    679580 non-null  int64 \
+ 3   Value   548316 non-null  object\
+dtypes: int64(1), object(3)\
+memory usage: 20.7+ MB\
+None\
+\
+SXXP Financials:\
+<class 'pandas.core.frame.DataFrame'>\
+RangeIndex: 14141 entries, 0 to 14140\
+Data columns (total 4 columns):\
+ #   Column  Non-Null Count  Dtype  \
+---  ------  --------------  -----  \
+ 0   RIC     14141 non-null  object \
+ 1   Code    14141 non-null  object \
+ 2   Year    14141 non-null  int64  \
+ 3   Value   14121 non-null  float64\
+dtypes: float64(1), int64(1), object(2)\
+memory usage: 442.0+ KB\
+None\
+\
+Number of companies before exclusion: 600\
+Number of eligible companies after excluding Banking/Insurance: 486\
+\
+Selected company for analysis: Bouygues SA (RIC: BOUY.PA, Industry: 522010)\
+\
+Merged DataFrame for Bouygues SA (RIC: BOUY.PA):\
+Code      RIC       Date Announced Layoffs To Total Employees Anti Takeover Devices Above Two  ...        EBITDA Enterprise Value  Total Assets    Total Debt\
+6     BOUY.PA 2017-01-01                                  NaN                             NaN  ...  3.115000e+09              NaN  3.630300e+10  6.736000e+09\
+0     BOUY.PA 2018-01-01                                  0.0                             2.0  ...  3.608000e+09     1.985743e+10  3.918700e+10  8.170000e+09\
+1     BOUY.PA 2019-01-01                                  0.0                             2.0  ...  3.847000e+09     2.175303e+10  3.948000e+10  7.563000e+09\
+2     BOUY.PA 2020-01-01                                  0.0                             2.0  ...  3.700000e+09     1.960165e+10  4.061200e+10  7.938000e+09\
+3     BOUY.PA 2021-01-01                                  0.0                             2.0  ...  4.069000e+09     1.796951e+10  4.464200e+10  9.315000e+09\
+\
+[5 rows x 165 columns]\
+<class 'pandas.core.frame.DataFrame'>\
+Index: 7 entries, 6 to 5\
+Columns: 165 entries, RIC to Total Debt\
+dtypes: datetime64[ns](1), float64(4), object(160)\
+memory usage: 9.1+ KB\
+None\
+\
+DataFrame after Feature Engineering:\
+Code      RIC       Date Announced Layoffs To Total Employees Anti Takeover Devices Above Two  ... delta_EBITDA delta_Tobins_Q delta_Firm_Size delta_Leverage\
+1     BOUY.PA 2019-01-01                                  0.0                             2.0  ...     0.066242       0.087330        0.000305      -0.081166\
+2     BOUY.PA 2020-01-01                                  0.0                             2.0  ...    -0.038212      -0.124017        0.001159       0.020328\
+3     BOUY.PA 2021-01-01                                  0.0                             2.0  ...     0.099730      -0.166022        0.003873       0.067536\
+4     BOUY.PA 2022-01-01                                  0.0                             2.0  ...     0.128287      -0.235801        0.012460       0.263074\
+\
+[4 rows x 173 columns]\
+<class 'pandas.core.frame.DataFrame'>\
+Index: 4 entries, 1 to 4\
+Columns: 173 entries, RIC to delta_Leverage\
+dtypes: datetime64[ns](1), float64(13), object(159)\
+memory usage: 5.4+ KB\
+None\
+Capped outliers for delta_ESG_Score between -0.0566 and 0.1205\
+Capped outliers for delta_EBITDA between -0.0351 and 0.1274\
+Capped outliers for delta_Tobins_Q between -0.2337 and 0.0810\
+Capped outliers for delta_Firm_Size between 0.0003 and 0.0122\
+Capped outliers for delta_Leverage between -0.0781 and 0.2572\
+\
+DataFrame after Outlier Capping:\
+Code                  Date  ESG_Score        EBITDA  Enterprise Value  Total Assets    Total Debt  ...  Leverage  delta_ESG_Score  delta_EBITDA  delta_Tobins_Q  delta_Firm_Size  delta_Leverage\
+count                    4   4.000000  4.000000e+00      4.000000e+00  4.000000e+00  4.000000e+00  ...  4.000000         4.000000      4.000000        4.000000         4.000000        4.000000\
+mean   2020-07-02 00:00:00  70.622139  4.051750e+09      1.949094e+10  4.633225e+10  1.019650e+10  ...  0.214809         0.027907      0.064581       -0.110689         0.004391        0.066738\
+min    2019-01-01 00:00:00  65.563821  3.700000e+09      1.796951e+10  3.948000e+10  7.563000e+09  ...  0.191565        -0.056622     -0.035078       -0.233708         0.000331       -0.078121\
+25%    2019-10-01 18:00:00  68.384253  3.810250e+09      1.847205e+10  4.032900e+10  7.844250e+09  ...  0.194486        -0.029243      0.040912       -0.182944         0.000952       -0.004284\
+50%    2020-07-02 00:00:00  71.448883  3.958000e+09      1.912061e+10  4.262700e+10  8.626500e+09  ...  0.202060         0.023859      0.082986       -0.145020         0.002516        0.043932\
+75%    2021-04-02 06:00:00  73.686770  4.199500e+09      2.013949e+10  4.863025e+10  1.097875e+10  ...  0.222383         0.081009      0.106655       -0.072765         0.005955        0.114954\
+max    2022-01-01 00:00:00  74.026970  4.591000e+09      2.175303e+10  6.059500e+10  1.597000e+10  ...  0.263553         0.120534      0.127430        0.080990         0.012202        0.257208\
+std                    NaN   3.982183  3.901875e+08      1.650139e+09  9.763155e+09  3.922010e+09  ...  0.033309         0.080882      0.070993        0.135541         0.005423        0.140733\
+\
+[8 rows x 14 columns]\
+\
+--- Hypothesis Testing: Comparing Means (T-test) ---\
+T-statistic for means: -0.6815\
+P-value for means: 0.5214\
+Conclusion: Fail to reject the null hypothesis. There is no significant difference in the means of ESG Score variation and EBITDA variation.\
+\
+--- Hypothesis Testing: Comparing Variances (Levene's Test) ---\
+Levene statistic for variances: 0.3984\
+P-value for variances: 0.5512\
+Conclusion: Fail to reject the null hypothesis. There is no significant difference in the variances of ESG Score variation and EBITDA variation.\
+2025-07-05 21:52:39.779 python[71424:2542694] The class 'NSSavePanel' overrides the method identifier.  This method is implemented by class 'NSWindow'\
+\
+--- Linear Regression: Model 1 (ESG Variation Only) ---\
+/opt/anaconda3/envs/cvnet/lib/python3.8/site-packages/statsmodels/stats/stattools.py:74: ValueWarning: omni_normtest is not valid with less than 8 observations; 4 samples were given.\
+  warn("omni_normtest is not valid with less than 8 observations; %i "\
+                            OLS Regression Results                            \
+==============================================================================\
+Dep. Variable:           delta_EBITDA   R-squared:                       0.322\
+Model:                            OLS   Adj. R-squared:                 -0.017\
+Method:                 Least Squares   F-statistic:                    0.9492\
+Date:                Sat, 05 Jul 2025   Prob (F-statistic):              0.433\
+Time:                        21:52:50   Log-Likelihood:                 6.2570\
+No. Observations:                   4   AIC:                            -8.514\
+Df Residuals:                       2   BIC:                            -9.741\
+Df Model:                           1                                         \
+Covariance Type:            nonrobust                                         \
+===================================================================================\
+                      coef    std err          t      P>|t|      [0.025      0.975]\
+-----------------------------------------------------------------------------------\
+const               0.0785      0.039      2.036      0.179      -0.087       0.244\
+delta_ESG_Score    -0.4980      0.511     -0.974      0.433      -2.697       1.701\
+==============================================================================\
+Omnibus:                          nan   Durbin-Watson:                   1.091\
+Prob(Omnibus):                    nan   Jarque-Bera (JB):                0.532\
+Skew:                           0.773   Prob(JB):                        0.766\
+Kurtosis:                       2.104   Cond. No.                         14.3\
+==============================================================================\
+\
+Notes:\
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.\
+\
+--- Linear Regression: Model 2 (ESG Variation with Control Variables) ---\
+/opt/anaconda3/envs/cvnet/lib/python3.8/site-packages/statsmodels/stats/stattools.py:74: ValueWarning: omni_normtest is not valid with less than 8 observations; 4 samples were given.\
+  warn("omni_normtest is not valid with less than 8 observations; %i "\
+/opt/anaconda3/envs/cvnet/lib/python3.8/site-packages/statsmodels/regression/linear_model.py:1795: RuntimeWarning: divide by zero encountered in divide\
+  return 1 - (np.divide(self.nobs - self.k_constant, self.df_resid)\
+/opt/anaconda3/envs/cvnet/lib/python3.8/site-packages/statsmodels/regression/linear_model.py:1795: RuntimeWarning: invalid value encountered in scalar multiply\
+  return 1 - (np.divide(self.nobs - self.k_constant, self.df_resid)\
+/opt/anaconda3/envs/cvnet/lib/python3.8/site-packages/statsmodels/regression/linear_model.py:1717: RuntimeWarning: divide by zero encountered in scalar divide\
+  return np.dot(wresid, wresid) / self.df_resid\
+                            OLS Regression Results                            \
+==============================================================================\
+Dep. Variable:           delta_EBITDA   R-squared:                       1.000\
+Model:                            OLS   Adj. R-squared:                    nan\
+Method:                 Least Squares   F-statistic:                       nan\
+Date:                Sat, 05 Jul 2025   Prob (F-statistic):                nan\
+Time:                        21:52:50   Log-Likelihood:                 142.50\
+No. Observations:                   4   AIC:                            -277.0\
+Df Residuals:                       0   BIC:                            -279.5\
+Df Model:                           3                                         \
+Covariance Type:            nonrobust                                         \
+===================================================================================\
+                      coef    std err          t      P>|t|      [0.025      0.975]\
+-----------------------------------------------------------------------------------\
+const               0.0776        inf          0        nan         nan         nan\
+delta_ESG_Score    -0.6609        inf         -0        nan         nan         nan\
+delta_Tobins_Q      0.3842        inf          0        nan         nan         nan\
+delta_Firm_Size     0.0492        inf          0        nan         nan         nan\
+delta_Leverage      0.7146        inf          0        nan         nan         nan\
+==============================================================================\
+Omnibus:                          nan   Durbin-Watson:                   0.488\
+Prob(Omnibus):                    nan   Jarque-Bera (JB):                0.391\
+Skew:                          -0.278   Prob(JB):                        0.823\
+Kurtosis:                       1.573   Cond. No.                         24.9\
+==============================================================================\
+\
+Notes:\
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.\
+[2] The input rank is higher than the number of observations.\
+\
+--- Monte Carlo Simulation using Model 2 (with control variables) ---\
+Using Model 2 coefficients: Intercept=0.0776, ESG=-0.6609, Tobin's Q=0.3842, Firm Size=0.0492, Leverage=0.7146\
+\
+Starting Monte Carlo Simulation...\
+Monte Carlo Simulation completed.\
+\
+--- Monte Carlo Simulation Results ---\
+Mean simulated total cost/benefit over 10 years: 0.6491\
+Median simulated total cost/benefit over 10 years: 0.6546\
+Standard deviation of simulated total cost/benefit: 0.3972\
+95% Confidence Interval: (-0.1493, 1.4034)\
+\
+--- Analysis and Comments ---\
+The code performs the following steps:\
+1. **Data Loading:** Loads all necessary Excel files into pandas DataFrames.\
+2. **Company Selection:** Filters out Banking and Insurance sectors and selects the first eligible company for analysis.\
+3. **Data Merging:** Merges ESG scores and financial data for the selected company based on RIC and Date.\
+4. **Feature Engineering:**\
+   - Calculates Tobin's Q, Firm Size (natural log of total assets), and Leverage.\
+   - Computes the rate of variation ($\\delta_i(V)$) for ESG Score, EBITDA, and all control variables.\
+   - Handles initial NaN values resulting from variation calculations.\
+5. **Data Cleaning:** Implements a basic outlier capping method for variation rates to mitigate extreme values.\
+6. **Hypothesis Testing:**\
+   - Performs an independent t-test (Welch's) to compare the means of ESG Score variation and EBITDA variation.\
+   - Conducts Levene's test to compare the variances of these two series.\
+   - Visualizes the distributions of ESG and EBITDA variations using histograms.\
+   - Provides conclusions based on the p-values of these tests.\
+7. **Linear Regressions:**\
+   - **Model 1:** Regresses EBITDA variation on ESG Score variation only.\
+   - **Model 2:** Regresses EBITDA variation on ESG Score variation, including control variables (Tobin's Q, Firm Size, Leverage).\
+   - Prints the summary of each regression model, including coefficients, R-squared, p-values, etc.\
+8. **Monte Carlo Simulations:**\
+   - Selects the best performing model (Model 2 if successful, otherwise Model 1) for simulation.\
+   - Defines assumptions for the simulation, including 10 years and 10,000 iterations.\
+   - Assumes independent variables and error terms follow normal distributions based on historical data.\
+   - Simulates annual delta_EBITDA values for 10 years across 10,000 scenarios.\
+   - Calculates the total (cumulative) cost/benefit over 10 years for each simulation.\
+   - Presents key statistics (mean, median, std dev, 95% CI) of the simulated total cost/benefit.\
+   - Visualizes the distribution of the simulated total cost/benefit using a histogram.\
+\
+**Comments on Results:**\
+- **Hypothesis Tests:** The t-test and Levene's test indicate whether the variations in ESG score and EBITDA have statistically different means and variances. A significant p-value (typically < 0.05) suggests a difference.\
+- **Linear Regressions:** The regression summaries show the strength and direction of the relationship between ESG score variations and EBITDA variations. The R-squared value indicates how much of the variance in EBITDA variation is explained by the model. The p-values for coefficients indicate their statistical significance.\
+- **Monte Carlo Simulation:** The simulation provides a probabilistic forecast of the total economic impact (cost or benefit) of ESG management over a decade. The mean and median give the expected outcome, while the standard deviation and confidence interval indicate the range of possible outcomes and the associated risk/uncertainty. A positive mean suggests an expected benefit, while a negative mean suggests an expected cost. The width of the confidence interval reflects the volatility of the predicted outcomes.\
+\
+**Further Improvements/Considerations:**\
+- **Data Quality:** Thorough data cleaning and outlier detection/treatment are crucial. The current outlier capping is basic.\
+- **Distribution Assumptions:** The Monte Carlo simulation assumes normal distributions for variables. More advanced analysis might involve fitting other distributions (e.g., Student's t, log-normal) or using bootstrapping if historical data is limited.\
+- **Model Selection:** More rigorous model selection criteria (e.g., AIC, BIC, cross-validation) could be used for regression.\
+- **Time-Series Aspects:** The current model treats observations as independent. For time-series data, incorporating autoregressive (ARIMA) or GARCH models might be more appropriate for forecasting variations, especially for Monte Carlo.\
+- **Specific ESG Factors:** The document mentions exploring specific ESG fields (e.g., 'Water Use To Revenues'). This code focuses on the aggregate ESG score. A deeper analysis could involve regressing EBITDA on specific ESG sub-components.\
+- **Initial EBITDA Value:** For a more precise 'total cost/benefit', the simulation could start with the company's current EBITDA and apply the simulated delta_EBITDA cumulatively, then express the final value relative to the initial. This would require an initial EBITDA value to be provided.}
